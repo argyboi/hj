@@ -1,0 +1,43 @@
+// SWORD GUN MOD
+// Instantly eliminates all mobs when fired
+
+const swordGun = {
+    name: "Sword Gun",
+    description: "Unleashes a massive energy blade that wipes all enemies.",
+    ammo: Infinity,
+    cooldown: 60, // frames between shots
+
+    fire(player) {
+        if (!this.canFire) return;
+        this.canFire = false;
+
+        // Visual effect (big slash wave)
+        spawnSlashEffect(player.pos.x, player.pos.y);
+
+        // Kill all mobs
+        for (let i = mob.length - 1; i >= 0; i--) {
+            if (mob[i] && mob[i].alive) {
+                mob[i].damage(999999); // massive damage
+            }
+        }
+
+        // Reset cooldown
+        setTimeout(() => {
+            this.canFire = true;
+        }, this.cooldown * 16);
+    },
+
+    canFire: true
+};
+
+// Simple slash visual
+function spawnSlashEffect(x, y) {
+    const slash = {
+        x: x,
+        y: y,
+        radius: 300,
+        life: 20
+    };
+
+    effects.push(slash);
+}
